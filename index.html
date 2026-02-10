@@ -1,0 +1,425 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2706
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww28600\viewh14960\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="vi">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>HR0003 - OMNI NEXUS LXP | Next-Gen Solution</title>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">\
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>\
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>\
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">\
+\
+    <style>\
+        :root \{\
+            --primary: #6366f1;\
+            --secondary: #a855f7;\
+            --bg-dark: #020617;\
+            --card-bg: rgba(15, 23, 42, 0.8);\
+        \}\
+        body \{ font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: #f1f5f9; \}\
+        \
+        .netflix-card \{ \
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);\
+            cursor: pointer;\
+            position: relative;\
+            overflow: hidden;\
+        \}\
+        .netflix-card:hover \{ \
+            transform: scale(1.05) translateY(-5px);\
+            z-index: 10;\
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(99, 102, 241, 0.3);\
+        \}\
+\
+        .glass-panel \{ background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); \}\
+        .nav-active \{ background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, transparent 100%); border-left: 4px solid var(--primary); color: #818cf8; \}\
+        \
+        /* Progress Bar Custom */\
+        .progress-ui \{ height: 6px; background: #1e293b; border-radius: 10px; overflow: hidden; \}\
+        .progress-fill \{ height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 1s ease-in-out; \}\
+\
+        .custom-scroll::-webkit-scrollbar \{ width: 5px; \}\
+        .custom-scroll::-webkit-scrollbar-thumb \{ background: #334155; border-radius: 10px; \}\
+        \
+        /* AI Pulse Effect */\
+        .ai-pulse \{ animation: ai-pulse 2s infinite; \}\
+        @keyframes ai-pulse \{ 0% \{ box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); \} 70% \{ box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); \} 100% \{ box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); \} \}\
+    </style>\
+</head>\
+<body class="h-screen flex overflow-hidden">\
+\
+    <aside class="w-72 bg-[#020617] border-r border-slate-800 flex flex-col z-50">\
+        <div class="h-24 flex items-center px-8">\
+            <div class="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-2xl shadow-xl shadow-indigo-500/20 mr-4">\
+                <i class="fa-solid fa-atom"></i>\
+            </div>\
+            <div>\
+                <h1 class="font-extrabold text-xl tracking-tight text-white">NEXUS<span class="text-indigo-500">LXP</span></h1>\
+                <p class="text-[9px] uppercase font-bold text-slate-500 tracking-[0.2em]">Enterprise Solution</p>\
+            </div>\
+        </div>\
+\
+        <nav class="flex-1 px-4 space-y-2 py-4 custom-scroll">\
+            <button onclick="switchTab('home')" id="nav-home" class="nav-active w-full flex items-center px-4 py-3.5 rounded-xl transition group">\
+                <i class="fa-solid fa-house w-6 group-hover:scale-110 transition"></i> <span class="font-semibold text-sm">Trang ch\uc0\u7911  (Netflix UI)</span>\
+            </button>\
+            <button onclick="switchTab('career')" id="nav-career" class="w-full flex items-center px-4 py-3.5 text-slate-400 hover:bg-slate-800/50 rounded-xl transition group">\
+                <i class="fa-solid fa-route w-6 group-hover:scale-110 transition"></i> <span class="font-semibold text-sm">L\uc0\u7897  tr\'ecnh & Ph\'e1t tri\u7875 n</span>\
+            </button>\
+            <button onclick="switchTab('game')" id="nav-game" class="w-full flex items-center px-4 py-3.5 text-slate-400 hover:bg-slate-800/50 rounded-xl transition group text-yellow-500/80">\
+                <i class="fa-solid fa-trophy w-6 group-hover:animate-bounce transition"></i> <span class="font-semibold text-sm">Thi \uc0\u273 ua & X\u7871 p h\u7841 ng</span>\
+            </button>\
+            <button onclick="switchTab('eval')" id="nav-eval" class="w-full flex items-center px-4 py-3.5 text-slate-400 hover:bg-slate-800/50 rounded-xl transition group">\
+                <i class="fa-solid fa-clipboard-check w-6 group-hover:scale-110 transition"></i> <span class="font-semibold text-sm">Ki\uc0\u7875 m tra & \u272 \'e1nh gi\'e1</span>\
+            </button>\
+            \
+            <p class="px-4 text-[10px] font-bold text-slate-600 uppercase tracking-widest mt-8 mb-4">Qu\uc0\u7843 n tr\u7883  (Admin)</p>\
+            <button onclick="switchTab('admin')" id="nav-admin" class="w-full flex items-center px-4 py-3.5 text-slate-400 hover:bg-slate-800/50 rounded-xl transition group">\
+                <i class="fa-solid fa-chart-line w-6"></i> <span class="font-semibold text-sm">Analytics Dashboard</span>\
+            </button>\
+        </nav>\
+\
+        <div class="p-6">\
+            <div class="glass-panel p-4 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-800/50 transition" onclick="showUserProfile()">\
+                <div class="relative">\
+                    <img src="https://ui-avatars.com/api/?name=Truong+Le&background=6366f1&color=fff" class="w-10 h-10 rounded-full border-2 border-indigo-500 shadow-lg shadow-indigo-500/20">\
+                    <span class="absolute -top-1 -right-1 bg-yellow-500 text-black text-[9px] font-black px-1.5 py-0.5 rounded-full border border-black">12</span>\
+                </div>\
+                <div class="overflow-hidden">\
+                    <p class="text-sm font-bold text-white truncate">Tr\uc0\u432 \u7901 ng L\'ea</p>\
+                    <p class="text-[10px] text-indigo-400 font-bold uppercase tracking-wider">L&D Specialist</p>\
+                </div>\
+            </div>\
+        </div>\
+    </aside>\
+\
+    <main class="flex-1 flex flex-col relative overflow-hidden">\
+        <header class="h-20 flex justify-between items-center px-10 border-b border-slate-800/50 bg-[#020617]/80 backdrop-blur-xl z-40 sticky top-0">\
+            <h2 id="view-title" class="text-xl font-bold text-white tracking-tight">Trung t\'e2m H\uc0\u7885 c t\u7853 p AI</h2>\
+            <div class="flex items-center gap-6">\
+                <div class="hidden lg:flex items-center gap-3 bg-red-500/10 px-4 py-2 rounded-full border border-red-500/20 cursor-pointer hover:bg-red-500/20 transition" onclick="showKPIData()">\
+                    <i class="fa-solid fa-triangle-exclamation text-red-500 animate-pulse"></i>\
+                    <span class="text-xs font-bold text-red-400">KPI Sales tu\uc0\u7847 n n\'e0y th\u7845 p - C\u7847 n h\u7885 c ngay!</span>\
+                </div>\
+                \
+                <div class="flex items-center gap-3 bg-yellow-400/10 px-4 py-2 rounded-full border border-yellow-400/20">\
+                    <i class="fa-solid fa-coins text-yellow-500"></i>\
+                    <span class="text-sm font-bold text-yellow-400">4,850 Xu</span>\
+                </div>\
+                \
+                <button class="relative w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition group">\
+                    <i class="fa-solid fa-bell group-hover:rotate-12 transition"></i>\
+                    <span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-[#020617]"></span>\
+                </button>\
+            </div>\
+        </header>\
+\
+        <div id="content-container" class="flex-1 overflow-y-auto custom-scroll p-10 space-y-12">\
+            \
+            <div id="view-home" class="space-y-10 animate-fade-in">\
+                <div class="relative h-[400px] rounded-[40px] overflow-hidden border border-white/5 group">\
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-[2s]">\
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>\
+                    <div class="absolute bottom-12 left-12 max-w-2xl">\
+                        <span class="bg-indigo-600 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest mb-4 inline-block shadow-lg ai-pulse">\uc0\u272 \u7873  xu\u7845 t b\u7903 i AI cho b\u7841 n</span>\
+                        <h3 class="text-5xl font-black text-white leading-tight mb-4">Ngh\uc0\u7879  thu\u7853 t \u273 \'e0m ph\'e1n <br><span class="text-indigo-400">trong k\u7927  nguy\'ean s\u7889 </span></h3>\
+                        <p class="text-slate-300 text-sm mb-8 leading-relaxed">D\uc0\u7921 a tr\'ean m\u7909 c ti\'eau tr\u7903  th\'e0nh Senior HRBP, kh\'f3a h\u7885 c n\'e0y gi\'fap b\u7841 n thu h\u7865 p 20% Skill Gap v\u7873  k\u7929  n\u259 ng qu\u7843 n tr\u7883  xung \u273 \u7897 t.</p>\
+                        <div class="flex gap-4">\
+                            <button onclick="enroll()" class="bg-white text-black font-black px-8 py-4 rounded-2xl hover:bg-indigo-400 hover:text-white transition flex items-center gap-2">\
+                                <i class="fa-solid fa-play"></i> H\uc0\u7885 c ngay\
+                            </button>\
+                            <button class="bg-slate-800/60 backdrop-blur-md text-white border border-white/10 font-bold px-8 py-4 rounded-2xl transition hover:bg-white/10">\
+                                Xem chi ti\uc0\u7871 t\
+                            </button>\
+                        </div>\
+                    </div>\
+                </div>\
+\
+                <div>\
+                    <h4 class="text-lg font-bold text-white mb-6 flex items-center gap-2">\
+                        <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> Ti\uc0\u7871 p t\u7909 c h\u7885 c d\u7903 \
+                    </h4>\
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">\
+                        <div class="netflix-card glass-panel rounded-3xl p-5 border border-white/5">\
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400" class="w-full h-32 object-cover rounded-2xl mb-4">\
+                            <h5 class="font-bold text-sm text-white mb-2 line-clamp-1">Data Driven HR</h5>\
+                            <div class="flex justify-between text-[10px] text-slate-500 mb-2 font-bold uppercase"><span>Ti\uc0\u7871 n \u273 \u7897 </span> <span>65%</span></div>\
+                            <div class="progress-ui"><div class="progress-fill" style="width: 65%"></div></div>\
+                        </div>\
+                        </div>\
+                </div>\
+\
+                <div>\
+                    <h4 class="text-lg font-bold text-white mb-6 flex items-center gap-2">\
+                        <i class="fa-solid fa-shield-check text-red-500"></i> Kh\'f3a h\uc0\u7885 c b\u7855 t bu\u7897 c (Mandatory)\
+                    </h4>\
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">\
+                        <div class="netflix-card bg-red-500/5 border border-red-500/20 rounded-3xl p-5">\
+                            <div class="flex justify-between items-start mb-4">\
+                                <div class="w-10 h-10 bg-red-500 rounded-xl flex items-center justify-center text-white"><i class="fa-solid fa-lock"></i></div>\
+                                <span class="text-[9px] font-black bg-red-500 text-white px-2 py-0.5 rounded">QU\'c1 H\uc0\u7840 N 2 NG\'c0Y</span>\
+                            </div>\
+                            <h5 class="font-bold text-sm text-white mb-1">B\uc0\u7843 o m\u7853 t d\u7919  li\u7879 u 2026</h5>\
+                            <p class="text-[10px] text-slate-500 mb-4">N\uc0\u7897 i dung tu\'e2n th\u7911  an ninh m\u7841 ng t\u7853 p \u273 o\'e0n.</p>\
+                            <button class="w-full py-2 bg-red-500/20 text-red-400 text-xs font-bold rounded-xl border border-red-500/30">H\uc0\u7885 c ngay</button>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <div id="view-career" class="hidden space-y-10 animate-fade-in">\
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">\
+                    <div class="lg:col-span-2 glass-panel p-8 rounded-[40px] border-indigo-500/20">\
+                        <h4 class="text-xl font-bold text-white mb-8 flex items-center gap-3">\
+                            <i class="fa-solid fa-chart-radar text-indigo-500"></i> Skill Gap Analysis\
+                        </h4>\
+                        <div class="flex flex-col md:flex-row gap-12 items-center">\
+                            <div class="w-full md:w-1/2 h-64">\
+                                <canvas id="radarSkillGap"></canvas>\
+                            </div>\
+                            <div class="w-full md:w-1/2 space-y-6">\
+                                <p class="text-sm text-slate-400 leading-relaxed italic border-l-4 border-indigo-500 pl-4">AI nh\uc0\u7853 n th\u7845 y b\u7841 n thi\u7871 u h\u7909 t k\u7929  n\u259 ng <b>"People Analytics"</b> \u273 \u7875  \u273 \u7841 t m\u7909 c ti\'eau Senior HRBP v\'e0o cu\u7889 i n\u259 m nay.</p>\
+                                <div class="space-y-4">\
+                                    <div class="flex items-center justify-between p-4 bg-slate-900 rounded-2xl border border-slate-800">\
+                                        <div class="flex items-center gap-3">\
+                                            <i class="fa-solid fa-brain text-indigo-400"></i>\
+                                            <span class="text-xs font-bold">People Analytics</span>\
+                                        </div>\
+                                        <span class="text-[10px] bg-red-500/20 text-red-500 px-2 py-1 rounded font-black">-35% Gap</span>\
+                                    </div>\
+                                    <button class="w-full py-4 bg-indigo-600 text-white font-bold rounded-2xl shadow-xl shadow-indigo-600/20">L\uc0\u7845 y l\u7897  tr\'ecnh l\u7845 p Gap</button>\
+                                </div>\
+                            </div>\
+                        </div>\
+                    </div>\
+\
+                    <div class="glass-panel p-8 rounded-[40px]">\
+                        <h4 class="text-lg font-bold text-white mb-6">M\uc0\u7909 c ti\'eau IDP (Q1)</h4>\
+                        <div class="space-y-4">\
+                            <div class="p-4 bg-slate-800/40 rounded-2xl border border-slate-700">\
+                                <p class="text-xs font-bold text-slate-300">Ho\'e0n th\'e0nh Ch\uc0\u7913 ng ch\u7881  SHRM</p>\
+                                <div class="w-full bg-slate-700 h-1.5 mt-3 rounded-full overflow-hidden">\
+                                    <div class="bg-green-500 h-full w-[45%]"></div>\
+                                </div>\
+                                <div class="flex justify-between mt-2 text-[9px] font-bold uppercase tracking-widest text-slate-500">\
+                                    <span>T\'ecnh tr\uc0\u7841 ng: \u272 ang h\u7885 c</span>\
+                                    <span>45%</span>\
+                                </div>\
+                            </div>\
+                            <button class="w-full py-3 border border-dashed border-slate-600 rounded-2xl text-xs font-bold text-slate-500 hover:text-white hover:border-indigo-500 transition">\
+                                <i class="fa-solid fa-plus mr-2"></i> Th\'eam m\uc0\u7909 c ti\'eau m\u7899 i\
+                            </button>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <div id="view-game" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-8 animate-fade-in">\
+                <div class="lg:col-span-2 glass-panel p-8 rounded-[40px]">\
+                    <h4 class="text-xl font-bold text-white mb-8 flex items-center justify-between">\
+                        <span><i class="fa-solid fa-ranking-stars text-yellow-500 mr-3"></i> Leaderboard Tu\uc0\u7847 n</span>\
+                        <select class="bg-slate-900 border-none text-xs text-slate-400 rounded-lg outline-none">\
+                            <option>To\'e0n c\'f4ng ty</option>\
+                            <option>Ph\'f2ng Nh\'e2n s\uc0\u7921 </option>\
+                        </select>\
+                    </h4>\
+                    <div class="space-y-4" id="leaderboardList">\
+                        </div>\
+                </div>\
+\
+                <div class="glass-panel p-8 rounded-[40px] border-dashed border-2 border-indigo-500/20">\
+                    <h4 class="text-lg font-bold text-white mb-8 flex items-center gap-3">\
+                        <i class="fa-solid fa-gift text-pink-500"></i> C\uc0\u7917 a h\'e0ng \u273 \u7893 i \u273 i\u7875 m\
+                    </h4>\
+                    <div class="space-y-4">\
+                        <div class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800 flex items-center justify-between hover:border-yellow-500/50 transition cursor-pointer">\
+                            <div class="flex items-center gap-3">\
+                                <div class="w-10 h-10 bg-yellow-500/20 rounded-xl flex items-center justify-center text-yellow-500"><i class="fa-solid fa-mug-hot"></i></div>\
+                                <div><p class="text-xs font-bold text-white">Cafe Starbuck</p><p class="text-[10px] text-slate-500">500 Xu</p></div>\
+                            </div>\
+                            <button onclick="redeem('Starbuck')" class="bg-indigo-600 text-[10px] font-black px-3 py-1.5 rounded-full uppercase">\uc0\u272 \u7893 i</button>\
+                        </div>\
+                        <div class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800 flex items-center justify-between hover:border-pink-500/50 transition cursor-pointer">\
+                            <div class="flex items-center gap-3">\
+                                <div class="w-10 h-10 bg-pink-500/20 rounded-xl flex items-center justify-center text-pink-500"><i class="fa-solid fa-sun"></i></div>\
+                                <div><p class="text-xs font-bold text-white">Ngh\uc0\u7881  ph\'e9p 1 ng\'e0y</p><p class="text-[10px] text-slate-500">3,000 Xu</p></div>\
+                            </div>\
+                            <button onclick="redeem('Ngh\uc0\u7881  ph\'e9p')" class="bg-indigo-600 text-[10px] font-black px-3 py-1.5 rounded-full uppercase">\u272 \u7893 i</button>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <div id="view-eval" class="hidden space-y-8 animate-fade-in">\
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">\
+                    <div class="glass-panel p-6 rounded-3xl border-l-4 border-l-blue-500">\
+                        <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Level 1: Ph\uc0\u7843 n h\u7891 i</p>\
+                        <h3 class="text-2xl font-black text-white">4.8/5</h3>\
+                        <p class="text-[9px] text-slate-500 mt-2">D\uc0\u7921 a tr\'ean 1,200 \u273 \'e1nh gi\'e1 CSAT</p>\
+                    </div>\
+                    <div class="glass-panel p-6 rounded-3xl border-l-4 border-l-green-500">\
+                        <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Level 2: Ti\uc0\u7871 p thu</p>\
+                        <h3 class="text-2xl font-black text-white">92%</h3>\
+                        <p class="text-[9px] text-slate-500 mt-2">\uc0\u272 i\u7875 m Quiz trung b\'ecnh (Post-test)</p>\
+                    </div>\
+                    <div class="glass-panel p-6 rounded-3xl border-l-4 border-l-yellow-500">\
+                        <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Level 3: H\'e0nh vi</p>\
+                        <h3 class="text-2xl font-black text-white">75%</h3>\
+                        <p class="text-[9px] text-slate-500 mt-2">\'c1p d\uc0\u7909 ng v\'e0o c\'f4ng vi\u7879 c (Manager Review)</p>\
+                    </div>\
+                    <div class="glass-panel p-6 rounded-3xl border-l-4 border-l-indigo-500">\
+                        <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Level 4: K\uc0\u7871 t qu\u7843 </p>\
+                        <h3 class="text-2xl font-black text-white">ROI +15%</h3>\
+                        <p class="text-[9px] text-slate-500 mt-2">T\uc0\u259 ng n\u259 ng su\u7845 t lao \u273 \u7897 ng d\u7921  ki\u7871 n</p>\
+                    </div>\
+                </div>\
+\
+                <div class="glass-panel p-8 rounded-[40px]">\
+                    <h4 class="text-lg font-bold text-white mb-6">Action Plan 30-60-90 (Sau \uc0\u273 \'e0o t\u7841 o)</h4>\
+                    <div class="space-y-4">\
+                        <div class="p-6 bg-slate-900 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-4">\
+                            <div>\
+                                <h5 class="font-bold text-white text-sm">Kho\'e1: K\uc0\u7929  n\u259 ng qu\u7843 n l\'fd nh\'f3m</h5>\
+                                <p class="text-xs text-slate-500">Ng\uc0\u432 \u7901 i h\u7885 c: Tr\u432 \u7901 ng L\'ea \'95 Tr\u7841 ng th\'e1i: <b>\u272 \u7907 i qu\u7843 n l\'fd \u273 \'e1nh gi\'e1 ng\'e0y 60</b></p>\
+                            </div>\
+                            <div class="flex gap-2">\
+                                <span class="text-[9px] bg-green-500 text-white px-3 py-1 rounded-full font-bold">Ng\'e0y 30: \uc0\u272 \u7840 T</span>\
+                                <span class="text-[9px] bg-slate-700 text-white px-3 py-1 rounded-full font-bold">Ng\'e0y 60: PENDING</span>\
+                            </div>\
+                            <button class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-xs font-bold">Nh\uc0\u7855 c s\u7871 p \u273 \'e1nh gi\'e1</button>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <div id="view-admin" class="hidden space-y-8 animate-fade-in">\
+                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">\
+                    <div class="glass-panel p-8 rounded-[40px]">\
+                        <h4 class="text-lg font-bold text-white mb-6">T\uc0\u432 \u417 ng quan: H\u7885 c t\u7853 p & Hi\u7879 u su\u7845 t</h4>\
+                        <div class="h-64"><canvas id="chartPerformanceCorrelation"></canvas></div>\
+                    </div>\
+                    <div class="glass-panel p-8 rounded-[40px]">\
+                        <h4 class="text-lg font-bold text-white mb-6">D\uc0\u7921  b\'e1o nhu c\u7847 u \u273 \'e0o t\u7841 o (AI Forecast)</h4>\
+                        <div class="h-64"><canvas id="chartLearningDemand"></canvas></div>\
+                    </div>\
+                 </div>\
+            </div>\
+\
+        </div>\
+    </main>\
+\
+    <script>\
+        // --- DATA MOCKUP ---\
+        const leaderboardData = [\
+            \{ rank: 1, name: 'An Nguy\uc0\u7877 n', dept: 'Kinh doanh', xp: 12450, avatar: 'https://i.pravatar.cc/150?u=1' \},\
+            \{ rank: 2, name: 'Tr\uc0\u7847 n Th\u7883  B\'edch', dept: 'Marketing', xp: 11200, avatar: 'https://i.pravatar.cc/150?u=2' \},\
+            \{ rank: 3, name: 'Tr\uc0\u432 \u7901 ng L\'ea (B\u7841 n)', dept: 'Nh\'e2n s\u7921 ', xp: 4850, avatar: 'https://ui-avatars.com/api/?name=Truong+Le' \}\
+        ];\
+\
+        // --- NAVIGATION ---\
+        function switchTab(id) \{\
+            ['home', 'career', 'game', 'eval', 'admin'].forEach(tab => \{\
+                const el = document.getElementById(`view-$\{tab\}`);\
+                if(el) el.classList.add('hidden');\
+                document.getElementById(`nav-$\{tab\}`).classList.remove('nav-active');\
+            \});\
+            document.getElementById(`view-$\{id\}`).classList.remove('hidden');\
+            document.getElementById(`nav-$\{id\}`).classList.add('nav-active');\
+            \
+            const titles = \{ home: 'Trang ch\uc0\u7911  (Netflix UI)', career: 'L\u7897  tr\'ecnh ph\'e1t tri\u7875 n nh\'e2n t\'e0i', game: '\u272 \u7845 u tr\u432 \u7901 ng Gamification', eval: 'Trung t\'e2m \u273 \'e1nh gi\'e1 Kirkpatrick', admin: 'AI Analytics Dashboard' \};\
+            document.getElementById('view-title').innerText = titles[id];\
+\
+            if(id === 'career') initRadarChart();\
+            if(id === 'admin') initAdminCharts();\
+            if(id === 'game') renderLeaderboard();\
+        \}\
+\
+        // --- RENDER LEADERBOARD ---\
+        function renderLeaderboard() \{\
+            const list = document.getElementById('leaderboardList');\
+            list.innerHTML = leaderboardData.map(u => `\
+                <div class="flex items-center gap-4 p-4 bg-slate-900/40 rounded-2xl border border-slate-800/50 hover:border-indigo-500/30 transition">\
+                    <span class="w-8 text-lg font-black text-slate-600">#$\{u.rank\}</span>\
+                    <img src="$\{u.avatar\}" class="w-10 h-10 rounded-full border-2 border-indigo-500/50">\
+                    <div class="flex-1">\
+                        <p class="text-sm font-bold text-white">$\{u.name\}</p>\
+                        <p class="text-[10px] text-slate-500">$\{u.dept\}</p>\
+                    </div>\
+                    <div class="text-right">\
+                        <p class="text-xs font-black text-indigo-400">$\{u.xp\} XP</p>\
+                        <div class="w-24 h-1 bg-slate-800 mt-1 rounded-full"><div class="bg-indigo-400 h-full w-[80%]"></div></div>\
+                    </div>\
+                </div>\
+            `).join('');\
+        \}\
+\
+        // --- CHARTS ---\
+        let radarChart, lineChart, demandChart;\
+\
+        function initRadarChart() \{\
+            if(radarChart) radarChart.destroy();\
+            const ctx = document.getElementById('radarSkillGap').getContext('2d');\
+            radarChart = new Chart(ctx, \{\
+                type: 'radar',\
+                data: \{\
+                    labels: ['Leadership', 'Tech Skill', 'EQ', 'Negotiation', 'Analysis', 'Strategy'],\
+                    datasets: [\
+                        \{ label: 'Y\'eau c\uc0\u7847 u v\u7883  tr\'ed', data: [90, 80, 85, 95, 90, 85], borderColor: '#6366f1', backgroundColor: 'rgba(99, 102, 241, 0.1)' \},\
+                        \{ label: 'K\uc0\u7929  n\u259 ng hi\u7879 n t\u7841 i', data: [70, 75, 80, 60, 55, 65], borderColor: '#f43f5e', backgroundColor: 'rgba(244, 63, 94, 0.1)' \}\
+                    ]\
+                \},\
+                options: \{ scales: \{ r: \{ grid: \{ color: '#1e293b' \}, ticks: \{ display: false \}, pointLabels: \{ color: '#94a3b8' \} \} \}, plugins: \{ legend: \{ display: false \} \} \}\
+            \});\
+        \}\
+\
+        function initAdminCharts() \{\
+            // Correlation Chart\
+            const ctx1 = document.getElementById('chartPerformanceCorrelation').getContext('2d');\
+            new Chart(ctx1, \{\
+                type: 'scatter',\
+                data: \{\
+                    datasets: [\{ label: 'H\uc0\u7885 c t\u7853 p vs Hi\u7879 u su\u7845 t', data: [\{x: 10, y: 20\}, \{x: 40, y: 60\}, \{x: 80, y: 85\}, \{x: 95, y: 98\}], backgroundColor: '#6366f1' \}]\
+                \},\
+                options: \{ scales: \{ x: \{ title: \{ display: true, text: 'Gi\uc0\u7901  h\u7885 c' \} \}, y: \{ title: \{ display: true, text: 'Hi\u7879 u su\u7845 t %' \} \} \} \}\
+            \});\
+\
+            // Demand Chart\
+            const ctx2 = document.getElementById('chartLearningDemand').getContext('2d');\
+            new Chart(ctx2, \{\
+                type: 'line',\
+                data: \{\
+                    labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],\
+                    datasets: [\{ label: 'Nhu c\uc0\u7847 u AI Skill', data: [20, 30, 45, 80, 110, 150], borderColor: '#a855f7', tension: 0.4 \}]\
+                \}\
+            \});\
+        \}\
+\
+        // --- UTILS ---\
+        function showKPIData() \{\
+            Swal.fire(\{\
+                title: 'AI Performance Trigger',\
+                html: '<div class="text-left text-sm"><b>D\uc0\u7919  li\u7879 u HRIS:</b> Doanh s\u7889  khu v\u7921 c Q1 gi\u7843 m 15%.<br><b>AI \u272 \u7873  xu\u7845 t:</b> B\u7841 n c\u7847 n ho\'e0n th\'e0nh kh\'f3a "K\u7929  n\u259 ng ch\u7889 t Sale n\'e2ng cao" \u273 \u7875  c\u7843 i thi\u7879 n hi\u7879 u su\u7845 t.</div>',\
+                icon: 'warning',\
+                background: '#0f172a', color: '#fff', confirmButtonColor: '#6366f1'\
+            \});\
+        \}\
+\
+        function redeem(item) \{\
+            Swal.fire('Th\'e0nh c\'f4ng', `\uc0\u272 \'e3 \u273 \u7893 i \u273 i\u7875 m l\u7845 y: $\{item\}. Voucher \u273 \'e3 g\u7917 i v\'e0o email c\'f4ng vi\u7879 c c\u7911 a b\u7841 n.`, 'success');\
+        \}\
+\
+        function enroll() \{\
+            Swal.fire('Hoan h\'f4!', 'B\uc0\u7841 n \u273 \'e3 ghi danh th\'e0nh c\'f4ng. H\'e3y b\u7855 t \u273 \u7847 u h\'e0nh tr\'ecnh chinh ph\u7909 c k\u7929  n\u259 ng m\u7899 i!', 'success');\
+        \}\
+\
+        window.onload = () => switchTab('home');\
+    </script>\
+</body>\
+</html>}
